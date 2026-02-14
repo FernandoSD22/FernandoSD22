@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generador profesional de sensibilidad para Free Fire. Crea configuraciones personalizadas según tu dispositivo.">
+    <meta name="keywords" content="Free Fire, sensibilidad, configuración, DPI, gaming">
+    <meta name="author" content="Nandx Sensibility">
+    
+    <title>Nandx Sensibility - Generador Profesional Free Fire</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Archivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon (opcional) -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Nandx Sensibility</h1>
+            <div class="divider"></div>
+            <p class="subtitle">Generador Profesional de Sensibilidad Free Fire</p>
+        </div>
+        <div class="scroll-indicator">↓ COMENZAR ↓</div>
+    </section>
+
+    <!-- Main Form Section -->
+    <div class="container">
+        <h2 class="section-title">Configuración Personalizada</h2>
+        <p class="section-subtitle">Completa los datos para generar tu sensibilidad perfecta</p>
+
+        <div class="form-container">
+            <form id="sensitivityForm">
+                <div class="form-grid">
+                    <!-- Dispositivo -->
+                    <div class="form-field">
+                        <label for="deviceName">Nombre del Dispositivo</label>
+                        <input type="text" id="deviceName" placeholder="Ej: Honor X7B, Samsung Galaxy A54" required>
+                    </div>
+
+                    <!-- RAM Manual -->
+                    <div class="form-field">
+                        <label for="deviceRam">Memoria RAM (GB)</label>
+                        <input type="number" id="deviceRam" placeholder="Ej: 4, 6, 8, 12" min="2" max="18" step="1" required>
+                    </div>
+                </div>
+
+                <div class="device-info" id="deviceInfo">
+                    <p><strong>📱 Información del dispositivo detectada:</strong></p>
+                    <p id="dpiInfo"></p>
+                    <p id="screenInfo"></p>
+                    <p id="performanceInfo"></p>
+                </div>
+
+                <!-- DPI Configuration -->
+                <div class="form-field full-width">
+                    <label>Configuración DPI</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="dpiCustom" name="useDpi" value="custom" required>
+                            <label for="dpiCustom">DPI Optimizado</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="dpiNative" name="useDpi" value="native">
+                            <label for="dpiNative">DPI Nativo</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fire Button -->
+                <div class="form-field full-width">
+                    <label>Botón de Disparo</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="fireNew" name="fireButton" value="new" required>
+                            <label for="fireNew">Crear Nuevo</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="fireExisting" name="fireButton" value="existing">
+                            <label for="fireExisting">Usar Existente</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-field full-width" id="firePercentageGroup" style="display: none;">
+                    <label for="firePercentage">Porcentaje del Botón Actual (%)</label>
+                    <input type="number" id="firePercentage" min="50" max="150" value="100" placeholder="100">
+                </div>
+
+                <!-- Sensitivity Type -->
+                <div class="form-field full-width">
+                    <label>Tipo de Sensibilidad</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="sensLow" name="sensitivity" value="baja" required>
+                            <label for="sensLow">Baja</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="sensMediumLow" name="sensitivity" value="media-baja">
+                            <label for="sensMediumLow">Media-Baja</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="sensMedium" name="sensitivity" value="media">
+                            <label for="sensMedium">Media</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="sensMediumHigh" name="sensitivity" value="media-alta">
+                            <label for="sensMediumHigh">Media-Alta</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="sensHigh" name="sensitivity" value="alta">
+                            <label for="sensHigh">Alta</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generate">
+                    <span>Generar Sensibilidad</span>
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analizando dispositivo y generando configuración óptima...</p>
+            </div>
+
+            <div class="results" id="results">
+                <!-- Los resultados se generarán aquí dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>NANDX SENSIBILITY © 2026 - PROFESIONAL FREE FIRE CONFIGURATION</p>
+    </footer>
+
+    <!-- Archivo JavaScript externo -->
+    <script src="script.js"></script>
+</body>
+</html>
